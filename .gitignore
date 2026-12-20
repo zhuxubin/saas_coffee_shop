@@ -1,0 +1,16 @@
+.DS_Store
+.screenshots/
+node_modules/
+dist/
+.npm-cache/
+*.log
+.env
+apps/server/data/
+
+# 不纳入版本管理的本地文档与草稿
+AGENTS.md
+CODING_STANDARDS.md
+CONTEXT.md
+docs/
+.scratch/
+.screenshots/

@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Doppio · 原型流程图</title><link rel="stylesheet" href="style.css">
+<style>
+body{background:radial-gradient(#37302a15 1px,transparent 1.4px) 0 0/20px 20px,#f4f2ee}
+#root{width:1720px;margin:auto;padding:52px 0}
+header,header div,.track,.path,.unit,.actions,.track h2{display:flex;align-items:center}
+header{justify-content:space-between;border-bottom:1px solid #adaaa2;padding-bottom:30px}
+header div{gap:30px}header h1{border-left:1px solid #bfb9b1;padding-left:28px;font-size:30px}
+header a{background:#151514;color:white;border-radius:50px;padding:13px 25px;text-decoration:none;font-size:17px;font-weight:600}
+.track,.path{justify-content:space-between}
+.track{margin:38px 0 30px}
+.track h2{gap:10px;margin-bottom:16px}
+.track h2 b{font-size:14px;border:1px solid;border-radius:10px;padding:2px 8px}
+.frame{width:232px;height:396px;position:relative;padding:14px;border-radius:25px;border:2px solid #282823;background:#fff;box-shadow:0 7px 9px #6553390c}
+.frame:before{content:"";display:block;width:50px;height:6px;margin:0 auto 14px;background:#2c2b27;border-radius:10px}
+.frame h3{font-size:19px;margin-bottom:11px}
+.frame h4{position:absolute;bottom:13px;left:13px;right:13px;background:#282824;color:white;border-radius:24px;margin:0;text-align:center;padding:9px}
+.unit{border-top:var(--line);padding:11px 0;gap:10px}
+.unit div{flex:1}.unit small{font-size:13px;display:block}
+.unit>svg:first-child,.graphic{background:#eeeae4;border-radius:12px;padding:9px}
+.graphic{text-align:center;padding:16px 0;margin:11px 0}
+.frame .row{font-size:14px;margin:12px 0}
+.frame p{font-size:14px;color:#666}
+.actions{justify-content:space-between;gap:4px;margin:8px 0 12px}
+.actions b{flex:1;text-align:center;font-size:13px;background:#eeede9;border:1px solid #e1ded9;padding:7px 0;border-radius:10px}
+.actions b:first-child{border:1px solid #333;background:white}
+.track>svg{margin-top:40px}
+.path{padding:21px 27px;background:#f4e4d8;border-radius:20px;margin:14px 0}
+.path.blue{background:#dee8df}
+.path h2{width:172px}
+.path h2 svg{margin-right:14px}
+.path div{width:238px}
+.path b{font-size:19px;display:block;margin-bottom:4px}
+.path small,.roles small{font-size:16px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:30px}
+.roles section{background:#ffffffb5;border:1px solid #cdc8c1;border-radius:22px;padding:24px 28px}
+.roles h2{margin-bottom:18px;font-size:23px}
+.roles h2 small{margin-left:20px;font-weight:400}
+.roles .unit{padding:13px 0;font-size:17px}
+.roles .unit b{width:132px}
+</style></head>
+<body><main id="root"></main><script src="common.js"></script><script>
+const unit=(n,a,b)=>'<div class="unit">'+I(n,42)+'<div><b>'+a+'</b><small>'+b+'</small></div>'+I('next',14)+'</div>'
+const tabs=(...t)=>'<div class="actions">'+t.map(v=>'<b>'+v+'</b>').join('')+'</div>'
+const graphic=n=>'<div class="graphic">'+I(n,57)+'</div>'
+const screens=[
+ ['选择门店','附近门店',tabs('到店自取','预约配送')+unit('store','拾光咖啡','380 m · 静安寺店')+unit('store','山野制所','760 m · 愚园路店')+unit('store','白昼咖啡','1.2 km · 安福路店'),'进入门店'],
+ ['浏览菜单','拾光咖啡',tabs('全部','拿铁','美式')+unit('cup','燕麦拿铁','¥28')+unit('cup','柚香冰美式','¥24')+unit('cup','抹茶拿铁','¥30'),'查看购物袋'],
+ ['定制饮品','燕麦拿铁',graphic('cup')+tabs('中杯','大杯','超大杯')+tabs('热','温热','冰')+row('□ 加一份浓缩','+¥4'),'加入购物袋'],
+ ['核对商品','购物袋',unit('cup','燕麦拿铁','中杯 · 热')+row('¥28','−　1　＋')+unit('cup','柚香冰美式','中杯 · 少冰')+row('¥24','−　1　＋')+row('<b>合计</b>','<b>¥52</b>'),'去结算'],
+ ['确认履约方式','确认订单',tabs('到店自取','预约配送')+unit('pin','取餐门店','静安寺店')+unit('time','取餐时间','尽快取餐 · 约 15 分钟')+row('订单备注','选填')+row('<b>合计</b>','<b>¥52</b>'),'提交订单'],
+ ['跟踪进度','订单进度',graphic('bag')+row('<b>正在制作</b>','预计 09:56')+row('取餐码','<b>A024</b>')+unit('pin','静安寺店','愚园路 168 号 1 层'),'查看订单详情']
+]
+const path=(cls,n,t,steps)=>'<div class="path '+cls+'"><h2>'+I(n,25)+t+'</h2>'+steps.map(([a,b])=>'<div><b>'+a+'</b><small>'+b+'</small></div>').join(I('arrow',24))+'</div>'
+const area=(t,l,rows)=>'<section><h2>'+t+'<small>'+l+'</small></h2>'+rows.map(([n,a,b])=>'<div class="unit">'+I(n,40)+'<b>'+a+'</b><small>'+b+'</small></div>').join('')+'</section>'
+root.innerHTML='<header><div>'+brand+'<h1>点单原型与订单流程</h1></div><a href="index.html">打开交互原型　'+I('up',19)+'</a></header>'+
+ '<div class="track">'+screens.map(([t,h,body,cta],i)=>'<article><h2><b>0'+(i+1)+'</b>'+t+'</h2><div class="frame"><h3>'+h+'</h3>'+body+'<h4>'+cta+'</h4></div></article>').join(I('arrow',27))+'</div>'+
+ path('','store','到店自取',[['核对取餐门店','选择尽快取餐或预约时间'],['提交订单','查看取餐码'],['商家接单','顾客看到制作进度'],['商家完成制作','订单变为可取餐'],['到店出示取餐码','商家核对后确认取餐']])+
+ path('blue','bike','预约配送',[['填写收货地址','选择日期和送达时段'],['提交订单','合计包含门店配送费'],['商家接单','按预约时间制作'],['商家开始配送','顾客查看预计送达时间'],['商家确认送达','订单已完成']])+
+ '<div class="roles">'+area('商家后台','仅管理本店',[['cup','商品管理','新增、编辑、上架或下架饮品'],['store','店铺设置','维护店铺地址、营业时间和配送费'],['order','订单管理','按状态筛选订单，接单并更新制作、取餐或配送进度']])+area('总管理员','管理全平台',[['grid','平台概览','查看交易趋势、商家排名与待审核数量'],['users','商家管理','审核入驻、停用或恢复商家营业'],['order','平台订单','跨商家搜索订单，查看履约状态与订单详情']])+'</div>'
+function size(){root.style.zoom=Math.min(1,(innerWidth-24)/1720)}
+size();onresize=size
+</script></body></html>

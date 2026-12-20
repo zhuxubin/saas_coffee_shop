@@ -1,0 +1,29 @@
+Name: coffee-api
+Host: 0.0.0.0
+Port: 8888
+Timeout: 5000
+MaxBytes: 5242880
+
+Log:
+  Mode: console
+  Level: info
+  Encoding: plain
+
+MySQL:
+  DataSource: doppio:doppio_pass@tcp(127.0.0.1:3307)/doppio?parseTime=true&loc=Asia%2FShanghai&charset=utf8mb4
+
+Redis:
+  Host: 127.0.0.1:6380
+  Type: node
+
+Auth:
+  AdminSecret: doppio-admin-dev-secret-change-me
+  AdminTokenTTLHours: 24
+  MerchantSecret: doppio-merchant-dev-secret-change-me
+  MerchantTokenTTLHours: 24
+  CustomerSecret: doppio-customer-dev-secret-change-me
+  CustomerTokenTTLHours: 720
+
+Storage:
+  UploadDir: data/uploads
+  AssetDir: assets/products

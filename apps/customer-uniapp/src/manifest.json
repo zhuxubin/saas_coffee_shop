@@ -1,0 +1,24 @@
+{
+  "name": "Doppio",
+  "appid": "",
+  "description": "Doppio 咖啡点单",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "vueVersion": "3",
+  "h5": {
+    "title": "Doppio",
+    "router": {
+      "mode": "hash"
+    }
+  },
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": false
+    }
+  },
+  "app-plus": {
+    "usingComponents": true
+  }
+}
